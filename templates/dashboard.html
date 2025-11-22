@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">📊 Sales Dashboard</h1>
+
+<h3>Top 5 Selling Products</h3>
+<ul class="list-group mb-4">
+  {% for product, total in top_products %}
+    <li class="list-group-item d-flex justify-content-between">
+      {{ product }} <span>{{ total }} units</span>
+    </li>
+  {% endfor %}
+</ul>
+
+<h3>Monthly Revenue</h3>
+<ul class="list-group mb-4">
+  {% for month, rev in revenue %}
+    <li class="list-group-item d-flex justify-content-between">
+      {{ month }} <span>₹{{ "%.2f"|format(rev) }}</span>
+    </li>
+  {% endfor %}
+</ul>
+
+<h3>Low Stock Products</h3>
+<ul class="list-group mb-4">
+  {% for product, stock in low_stock %}
+    <li class="list-group-item d-flex justify-content-between text-danger">
+      {{ product }} <span>{{ stock }} left</span>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,7 @@
+<h2>Top 5 Products</h2>
+<ul>
+  {% for name, total in products %}
+    <li>{{ name }} — {{ total }} units</li>
+  {% endfor %}
+</ul>
+<a href="/">Back</a>

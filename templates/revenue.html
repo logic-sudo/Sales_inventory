@@ -1,0 +1,7 @@
+<h2>Monthly Revenue</h2>
+<ul>
+  {% for month, rev in revenue %}
+    <li>{{ month }} — ₹{{ rev|int }}</li>
+  {% endfor %}
+</ul>
+<a href="/">Back</a>
